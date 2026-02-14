@@ -109,7 +109,6 @@ public class SoundEnhancer extends AppCompat {
             public void onStartTrackingTouch(SeekBar seekBar) {
                 S1_lastProgress= s1.getProgress();
             }
-
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
                 S1_CurrentProgress=s1.getProgress();

@@ -33,6 +33,8 @@ public class ConnectionPage extends AppCompat {
     private static final String BLE_DEVICE_ADDRESS2 = "48:23:35:F4:00:0B";
     private static final String BLE_DEVICE_ADDRESS3 = "0B:00:F4:35:23:48";
     private static final String BLE_DEVICE_ADDRESS4 = "F7:01:00:00:00:64";
+    private static final String BLE_DEVICE_ADDRESS5 = "F7:01:00:00:00:44";
+    private static final String BLE_DEVICE_ADDRESS6 = "F7:01:00:00:00:3F";
     BluetoothDevice ble_device;
     private final long SCAN_PERIOD = 10000;
     private TextView t1,t2,t3;
@@ -59,7 +61,6 @@ public class ConnectionPage extends AppCompat {
         p1 = findViewById(R.id.progressBar);
         BS = BA.getBluetoothLeScanner();
         startBleScan();
-
         t1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -169,6 +170,20 @@ public class ConnectionPage extends AppCompat {
                 handler.removeCallbacksAndMessages(null);
             }
             if (deviceAddress.equals(BLE_DEVICE_ADDRESS4)) {
+                ble_device=device;
+                t1.setText("Earanica Hearing Aid");
+                //t1.setText( device.getAddress());
+                stopBleScan();
+                handler.removeCallbacksAndMessages(null);
+            }
+            if (deviceAddress.equals(BLE_DEVICE_ADDRESS5)) {
+                ble_device=device;
+                t1.setText("Earanica Hearing Aid");
+                //t1.setText( device.getAddress());
+                stopBleScan();
+                handler.removeCallbacksAndMessages(null);
+            }
+            if (deviceAddress.equals(BLE_DEVICE_ADDRESS6)) {
                 ble_device=device;
                 t1.setText("Earanica Hearing Aid");
                 //t1.setText( device.getAddress());

@@ -38,15 +38,17 @@ public class SlideActivity extends AppCompat {
     private int x;
     SliderItem item;
     private static final UUID SERVICE_UUID = UUID.fromString("18424398-7cbc-11e9-8f9e-2a86e4085a59");
-    private static final UUID I2C_CHARACTERISTIC_UUID = UUID.fromString("5b87b4ef-3bfa-76a8-e642-92933c31434c");
-    private static final UUID LED_CHARACTERISTIC_UUID = UUID.fromString("5a87b4ef-3bfa-76a8-e642-92933c31434f");
-    private int numberOfSlides = 4; // تعداد اسلایدها
+    private static final UUID I2C_CHARACTERISTIC_UUID = UUID.fromString("5b87b4ef-3bfa-76a8-e642-92933c31434c");        //Read_Char
+    private static final UUID LED_CHARACTERISTIC_UUID = UUID.fromString("5a87b4ef-3bfa-76a8-e642-92933c31434f");        //Write_Char
+    private int numberOfSlides = 4;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true)
+        {
             @Override
-            public void handleOnBackPressed() {
+            public void handleOnBackPressed()
+            {
                 showExitDialog2();
             }
         });
@@ -262,7 +264,8 @@ public class SlideActivity extends AppCompat {
         });
         b3.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
+            public void onClick(View view)
+            {
                 //getregister();
                 //startActivity(new Intent(SlideActivity.this, Statuspage.class));
             }
@@ -271,7 +274,6 @@ public class SlideActivity extends AppCompat {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(SlideActivity.this, Myapppage.class));
-
             }
         });
         b5.setOnClickListener(new View.OnClickListener() {
@@ -304,8 +306,6 @@ public class SlideActivity extends AppCompat {
                 break;
         }
     }
-
-
     private void setregister(int x) {
         // Send command to turn on the LED to the microcontroller
         byte highByte = (byte) ((x >> 8) & 0xFF); // بایت بالا
@@ -314,21 +314,23 @@ public class SlideActivity extends AppCompat {
         ledCharacteristic.setValue(command);
         bluetoothGatt.writeCharacteristic(ledCharacteristic);
     }
-
 //    private void getregister() {
 //        bluetoothGatt.readCharacteristic(i2cCharacteristic);
 //        byte[] data = i2cCharacteristic.getValue();
 //        String hex = String.format("0x%08X", data);
 //        Toast.makeText(SlideActivity.this, "Value = " + hex, Toast.LENGTH_SHORT).show();
 //    }
-
-    private void showExitDialog2() {
+    private void showExitDialog2()
+    {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.ExitBLE)
                 .setMessage(R.string.sure)
-                .setPositiveButton(R.string.yes, (dialog, which) -> {
-                    if (ActivityCompat.checkSelfPermission(SlideActivity.this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-                        if (Build.VERSION.SDK_INT >= 31) {
+                .setPositiveButton(R.string.yes, (dialog, which) ->
+                {
+                    if (ActivityCompat.checkSelfPermission(SlideActivity.this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED)
+                    {
+                        if (Build.VERSION.SDK_INT >= 31)
+                        {
                             ActivityCompat.requestPermissions(SlideActivity.this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, 100);
                             return;
                         }

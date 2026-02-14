@@ -1,12 +1,9 @@
 package com.example.ble_application;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-
 public class Instruction extends AppCompat {
     private Button b1;
     @Override
