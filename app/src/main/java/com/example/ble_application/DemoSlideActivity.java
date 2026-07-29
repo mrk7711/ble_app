@@ -45,10 +45,10 @@ public class DemoSlideActivity extends AppCompat {
         t1=findViewById(R.id.show);
         // لیست صفحات
         List<SliderItem> sliderItems = new ArrayList<>();
-        sliderItems.add(new SliderItem(R.drawable.p1, "Common"));
-        sliderItems.add(new SliderItem(R.drawable.p2, "Noise"));
-        sliderItems.add(new SliderItem(R.drawable.p3, "Music"));
-        sliderItems.add(new SliderItem(R.drawable.p4, "Quiet"));
+        sliderItems.add(new SliderItem(R.drawable.p5, "Calm Situation"));
+        sliderItems.add(new SliderItem(R.drawable.p6, "Speech in Noise"));
+        sliderItems.add(new SliderItem(R.drawable.p7, "Music"));
+        sliderItems.add(new SliderItem(R.drawable.p8, "Comfort in Noise"));
 
         // تنظیم آداپتر برای ViewPager
         sliderAdapter = new SliderAdapter(sliderItems);
@@ -167,7 +167,6 @@ public class DemoSlideActivity extends AppCompat {
                 }
                 if(y==0)
                     t1.setText("0");
-
                 if(y==1)
                     t1.setText("1");
                 if (y==2)

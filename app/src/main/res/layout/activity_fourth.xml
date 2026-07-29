@@ -60,10 +60,6 @@
             android:textColor="@color/black"
             android:visibility="invisible"
             android:text="@string/no_demo"
-            app:iconTint="#673AB7" /><![CDATA[
-
-        />
-
-    ]]>
+            app:iconTint="#673AB7" />
     </LinearLayout>
 </RelativeLayout>

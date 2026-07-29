@@ -95,11 +95,9 @@
         <activity
             android:name=".FirstActivity"
             android:exported="true">
-
             <!-- Next line describe launcher (Main And first Page that opens!!) -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity> <!-- This is our Second page in this app. in this page we want User to Enable Bluetooth -->

@@ -74,10 +74,10 @@ public class SlideActivity extends AppCompat {
 
         // لیست صفحات
         List<SliderItem> sliderItems = new ArrayList<>();
-        sliderItems.add(new SliderItem(R.drawable.p1, "P1"));
-        sliderItems.add(new SliderItem(R.drawable.p2, "P2"));
-        sliderItems.add(new SliderItem(R.drawable.p3, "P3"));
-        sliderItems.add(new SliderItem(R.drawable.p4, "P4"));
+        sliderItems.add(new SliderItem(R.drawable.p5, "P1"));
+        sliderItems.add(new SliderItem(R.drawable.p6, "P2"));
+        sliderItems.add(new SliderItem(R.drawable.p7, "P3"));
+        sliderItems.add(new SliderItem(R.drawable.p8, "P4"));
 
         // تنظیم آداپتر برای ViewPager
         sliderAdapter = new SliderAdapter(sliderItems);
