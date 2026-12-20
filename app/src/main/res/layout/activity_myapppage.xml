@@ -1,329 +1,359 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:layoutDirection="locale"
     android:background="@color/background"
-    tools:context=".Morepage">
+    tools:context=".Myapppage">
+
+    <!-- Page Title -->
+
     <TextView
         android:id="@+id/label"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:minHeight="56dp"
+        android:gravity="center"
+        android:padding="12dp"
         android:text="@string/Myapp"
-        android:textAlignment="center"
-        android:textColor="@color/font"
-        android:layout_marginBottom="30dp"
         android:textSize="20sp"
-        android:layout_alignParentTop="true"
-        />
-    <TextView
-        android:id="@+id/application_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/label"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
-        android:paddingBottom="8dp"
-        android:text="@string/HEARINGAID"
-        android:textColor="@android:color/darker_gray"
-        android:textStyle="bold" />
-    <View
-        android:id="@+id/divider1"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/application_label"
-        android:background="@android:color/darker_gray" />
-    <TextView
-        android:id="@+id/exit_demo_mode"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/application_label"
-        android:layout_marginLeft="50dp"
-        android:layout_marginRight="50dp"
-        android:drawableStart="@drawable/baseline_hearing_24"
-        android:drawableTint="@color/font"
-        android:drawablePadding="10dp"
-        android:text="@string/find"
-        android:textColor="@color/font"
-        android:textSize="16sp"
-        android:paddingVertical="10dp" />
-    <View
-        android:id="@+id/divider2"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/exit_demo_mode"
-        android:background="@android:color/darker_gray" />
-    <!-- گزینه Guiding tips -->
-    <TextView
-        android:id="@+id/guiding_tips_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/exit_demo_mode"
-        android:drawableStart="@drawable/baseline_hearing_24"
-        android:drawableTint="@color/font"
-        android:drawablePadding="10dp"
-        android:text="@string/Tap"
-        android:textColor="@color/font"
-        android:layout_marginLeft="50dp"
-        android:layout_marginRight="50dp"
-        android:textSize="16sp"
-        android:paddingVertical="10dp" />
-
-    <View
-        android:id="@+id/divider3"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/guiding_tips_label"
-        android:background="@android:color/darker_gray" />
-    <!-- گزینه Auto-activate favorite locations -->
-    <TextView
-        android:id="@+id/general_label2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/divider3"
-        android:text="@string/LEARNING"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
         android:textStyle="bold"
-        android:textColor="@android:color/darker_gray"
-        android:paddingTop="16dp"
-        android:paddingBottom="8dp" />
+        android:textColor="@color/font" />
 
-    <View
-        android:id="@+id/divider4"
+    <!-- Scrollable Content -->
+
+    <ScrollView
+        android:id="@+id/options_scroll"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/general_label2"
-        android:background="@android:color/darker_gray" />
-    <!-- عنوان General -->
-    <TextView
-        android:id="@+id/general_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/general_label2"
-        android:text="@string/Learn"
-        android:layout_marginLeft="50dp"
-        android:layout_marginRight="50dp"
-        android:drawableStart="@drawable/baseline_menu_book_24"
-        android:drawableTint="@color/font"
-        android:drawablePadding="10dp"
-        android:textStyle="bold"
-        android:textColor="@color/font"
-        android:paddingTop="16dp"
-        android:paddingBottom="8dp" />
-    <View
-        android:id="@+id/divider5"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/general_label"
-        android:background="@android:color/darker_gray" />
-    <!-- گزینه About -->
-    <TextView
-        android:id="@+id/about_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/general_label"
-        android:text="@string/Guidingtips"
-        android:drawableStart="@drawable/baseline_hearing_24"
-        android:drawableTint="@color/font"
-        android:drawablePadding="10dp"
-        android:textColor="@color/font"
-        android:layout_marginLeft="50dp"
-        android:layout_marginRight="50dp"
-        android:textSize="16sp"
-        android:paddingVertical="10dp" />
-    <View
-        android:id="@+id/divider6"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/about_label"
-        android:background="@android:color/darker_gray" />
-    <!-- گزینه Legal information -->
-    <TextView
-        android:id="@+id/legal_info_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/about_label"
-        android:text="@string/CARE"
-        android:textColor="@android:color/darker_gray"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
-        android:textSize="16sp"
-        android:paddingVertical="10dp" />
-    <View
-        android:id="@+id/divider7"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/legal_info_label"
-        android:background="@android:color/darker_gray" />
-    <!-- گزینه Support -->
-    <TextView
-        android:id="@+id/support_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/legal_info_label"
-        android:text="@string/Rate"
-        android:drawableStart="@drawable/baseline_hearing_24"
-        android:drawableTint="@color/font"
-        android:drawablePadding="10dp"
-        android:textSize="16sp"
-        android:textColor="@color/font"
-        android:layout_marginLeft="50dp"
-        android:layout_marginRight="50dp"
-        android:paddingVertical="10dp" />
-    <View
-        android:id="@+id/divider8"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/support_label"
-        android:background="@android:color/darker_gray" />
-    <TextView
-        android:id="@+id/request_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/support_label"
-        android:text="@string/Request"
-        android:drawableStart="@drawable/baseline_hearing_24"
-        android:drawableTint="@color/font"
-        android:drawablePadding="10dp"
-        android:textSize="16sp"
-        android:textColor="@color/font"
-        android:layout_marginLeft="50dp"
-        android:layout_marginRight="50dp"
-        android:paddingVertical="10dp" />
-    <View
-        android:id="@+id/divider9"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/request_label"
-        android:background="@android:color/darker_gray" />
-    <TextView
-        android:id="@+id/setting_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/request_label"
-        android:text="@string/requests"
-        android:drawableStart="@drawable/baseline_hearing_24"
-        android:drawableTint="@color/font"
-        android:drawablePadding="10dp"
-        android:textSize="16sp"
-        android:textColor="@color/font"
-        android:layout_marginLeft="50dp"
-        android:layout_marginRight="50dp"
-        android:paddingVertical="10dp" />
-    <View
-        android:id="@+id/divider10"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/setting_label"
-        android:background="@android:color/darker_gray" />
-    <TextView
-        android:id="@+id/update_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/setting_label"
-        android:text="@string/updates"
-        android:drawableStart="@drawable/baseline_settings_24"
-        android:drawableTint="@color/font"
-        android:drawablePadding="10dp"
-        android:textSize="16sp"
-        android:textColor="@color/font"
-        android:layout_marginLeft="50dp"
-        android:layout_marginRight="50dp"
-        android:paddingVertical="10dp" />
-    <View
-        android:id="@+id/divider11"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_below="@id/update_label"
-        android:background="@android:color/darker_gray" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/options_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
+
+            <!-- HEARING AID -->
+
+            <TextView
+                android:id="@+id/application_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/HEARINGAID"
+                android:textColor="@color/font"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="start|center_vertical"
+                android:paddingTop="20dp"
+                android:paddingBottom="8dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+            <!-- Find Hearing Aid -->
+
+            <TextView
+                android:id="@+id/find_hearing_aid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:gravity="start|center_vertical"
+                android:padding="10dp"
+                android:text="@string/find"
+                android:textColor="@color/font"
+                android:textSize="16sp"
+                android:drawableStart="@drawable/baseline_hearing_24"
+                android:drawableTint="@color/font"
+                android:drawablePadding="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+            <!-- Tap Control -->
+
+            <TextView
+                android:id="@+id/tap_control"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:gravity="start|center_vertical"
+                android:padding="10dp"
+                android:text="@string/Tap"
+                android:textColor="@color/font"
+                android:textSize="16sp"
+                android:drawableStart="@drawable/baseline_hearing_24"
+                android:drawableTint="@color/font"
+                android:drawablePadding="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+            <!-- LEARNING -->
+
+            <TextView
+                android:id="@+id/learning_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/LEARNING"
+                android:textColor="@color/font"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="start|center_vertical"
+                android:paddingTop="24dp"
+                android:paddingBottom="8dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+            <!-- Learn About -->
+
+            <TextView
+                android:id="@+id/learn_about"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:gravity="start|center_vertical"
+                android:padding="10dp"
+                android:text="@string/Learn"
+                android:textColor="@color/font"
+                android:textSize="16sp"
+                android:drawableStart="@drawable/baseline_menu_book_24"
+                android:drawableTint="@color/font"
+                android:drawablePadding="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+            <!-- Guiding Tips -->
+
+            <TextView
+                android:id="@+id/guiding_tips"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:gravity="start|center_vertical"
+                android:padding="10dp"
+                android:text="@string/Guidingtips"
+                android:textColor="@color/font"
+                android:textSize="16sp"
+                android:drawableStart="@drawable/baseline_menu_book_24"
+                android:drawableTint="@color/font"
+                android:drawablePadding="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+            <!-- CARE -->
+
+            <TextView
+                android:id="@+id/care_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/CARE"
+                android:textColor="@color/font"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="start|center_vertical"
+                android:paddingTop="24dp"
+                android:paddingBottom="8dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+            <!-- Rate My Sound -->
+
+            <TextView
+                android:id="@+id/rate_my_sound"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:gravity="start|center_vertical"
+                android:padding="10dp"
+                android:text="@string/Rate"
+                android:textColor="@color/font"
+                android:textSize="16sp"
+                android:drawableStart="@drawable/baseline_hearing_24"
+                android:drawableTint="@color/font"
+                android:drawablePadding="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+            <!-- Request Assistance -->
+
+            <TextView
+                android:id="@+id/request_assistance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:gravity="start|center_vertical"
+                android:padding="10dp"
+                android:text="@string/Request"
+                android:textColor="@color/font"
+                android:textSize="16sp"
+                android:drawableStart="@drawable/baseline_contact_support_24"
+                android:drawableTint="@color/font"
+                android:drawablePadding="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+            <!-- New Settings -->
+
+            <TextView
+                android:id="@+id/new_settings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:gravity="start|center_vertical"
+                android:padding="10dp"
+                android:text="@string/requests"
+                android:textColor="@color/font"
+                android:textSize="16sp"
+                android:drawableStart="@drawable/baseline_settings_24"
+                android:drawableTint="@color/font"
+                android:drawablePadding="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+            <!-- Updates -->
+
+            <TextView
+                android:id="@+id/update_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:gravity="start|center_vertical"
+                android:padding="10dp"
+                android:text="@string/updates"
+                android:textColor="@color/font"
+                android:textSize="16sp"
+                android:drawableStart="@drawable/baseline_settings_24"
+                android:drawableTint="@color/font"
+                android:drawablePadding="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/font"
+                android:alpha="0.18" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Bottom Navigation -->
 
     <LinearLayout
         android:id="@+id/bottomNavigationLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/arnica8"
+        android:background="@color/black"
+        android:layoutDirection="locale"
         android:gravity="center"
-        android:orientation="horizontal"
-        android:layout_alignParentBottom="true">
+        android:orientation="horizontal">
 
-        <LinearLayout
+        <Button
+            android:id="@+id/homeButton"
+            style="@style/BottomNavigationButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
+            android:minHeight="56dp"
+            android:drawableTop="@drawable/baseline_home_24"
+            android:text="@string/home"
+            android:textColor="@color/white"
+            android:drawableTint="@color/white" />
 
-            <Button
-                android:id="@+id/homeButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/home"
-                android:textSize="10sp"
-                android:textColor="@color/font"
-                android:drawableTop="@drawable/baseline_home_24"
-                android:backgroundTint="@color/arnica8" />
-        </LinearLayout>
-
-        <LinearLayout
+        <Button
+            android:id="@+id/myappButton"
+            style="@style/BottomNavigationButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
+            android:minHeight="56dp"
+            android:drawableTop="@drawable/baseline_contact_support_24"
+            android:drawableTint="@color/arnica4"
+            android:text="@string/Myapp"
+            android:textColor="@color/arnica4" />
 
-            <Button
-                android:id="@+id/statusButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:backgroundTint="@color/arnica8"
-                android:drawableTop="@drawable/baseline_hearing_24"
-                android:text="@string/status"
-                android:textColor="@color/font"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <LinearLayout
+        <Button
+            android:id="@+id/moreButton"
+            style="@style/BottomNavigationButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
+            android:minHeight="56dp"
+            android:drawableTop="@drawable/baseline_more_horiz_24"
+            android:drawableTint="@color/white"
+            android:text="@string/Settings"
+            android:textColor="@color/white" />
 
-            <Button
-                android:id="@+id/myappButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/Myapp"
-                android:clickable="false"
-                android:focusable="false"
-                android:textSize="10sp"
-                android:textColor="@color/arnica4"
-                android:drawableTint="@color/arnica4"
-                android:drawableTop="@drawable/baseline_contact_support_24"
-                android:backgroundTint="@color/arnica8" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <Button
-                android:id="@+id/moreButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/More"
-                android:textSize="10sp"
-                android:textColor="@color/font"
-                android:drawableTop="@drawable/baseline_more_horiz_24"
-                android:backgroundTint="@color/arnica8" />
-        </LinearLayout>
     </LinearLayout>
-</RelativeLayout>
 
+</LinearLayout>

@@ -1,57 +1,98 @@
+
 package com.example.ble_application;
+
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
+
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-public class DemoNoiseReduction extends AppCompat {
+public class DemoNoiseReduction extends AppCompatActivity {
+
+    private VerticalSeekBar s1;
     private Button b1;
-    private SeekBar s1;
     private TextView t1;
-    private int x=0;
+
+    private DemoSettingsViewModel settingsViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_demo_noise_reduction);
-        b1=findViewById(R.id.reset);
-        s1=findViewById(R.id.seekBar);
-        t1=findViewById(R.id.textView1);
-        s1.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                x = progress;
-                if (x==0)
-                    t1.setText(getString(R.string.OFF));
-                if (x==1)
-                    t1.setText(getString(R.string.Mild));
-                if (x==2)
-                    t1.setText(getString(R.string.Moderate));
-                if (x==3)
-                    t1.setText(getString(R.string.Considerable));
-                if (x==4)
-                    t1.setText(getString(R.string.Strong));
-            }
 
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-                // کاری انجام نمی‌شود
-            }
+        s1 = findViewById(R.id.seekBar);
+        b1 = findViewById(R.id.reset);
+        t1 = findViewById(R.id.textView1);
 
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                // کاری انجام نمی‌شود
-                //showToast(String.valueOf(progressChangedValue));
+        settingsViewModel = new ViewModelProvider(
+                this
+        ).get(DemoSettingsViewModel.class);
+
+        settingsViewModel.getNoise().observe(this, value -> {
+            if (value != null) {
+                if (s1.getProgress() != value) {
+                    s1.setProgress(value);
+                }
+                updateNoiseText(value);
             }
         });
 
-        b1.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                s1.setProgress(1);
-            }
+        s1.setOnSeekBarChangeListener(
+                new SeekBar.OnSeekBarChangeListener() {
+
+                    @Override
+                    public void onProgressChanged(
+                            SeekBar seekBar,
+                            int progress,
+                            boolean fromUser) {
+
+                        updateNoiseText(progress);
+
+                        if (fromUser) {
+                            settingsViewModel.setNoise(progress);
+                        }
+                    }
+
+                    @Override
+                    public void onStartTrackingTouch(SeekBar seekBar) {
+                    }
+
+                    @Override
+                    public void onStopTrackingTouch(SeekBar seekBar) {
+                    }
+                });
+
+        b1.setOnClickListener(v -> {
+            s1.setProgress(1);
+            settingsViewModel.setNoise(1);
         });
+    }
+
+    private void updateNoiseText(int value) {
+
+        switch (value) {
+            case 0:
+                t1.setText(R.string.OFF);
+                break;
+
+            case 1:
+                t1.setText(R.string.Mild);
+                break;
+
+            case 2:
+                t1.setText(R.string.Moderate);
+                break;
+
+            case 3:
+                t1.setText(R.string.Considerable);
+                break;
+
+            case 4:
+                t1.setText(R.string.Strong);
+                break;
+        }
     }
 }

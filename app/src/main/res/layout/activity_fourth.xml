@@ -1,65 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true"
     android:background="@color/background"
-    tools:context=".FirstActivity">
+    tools:context=".FourthActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp">
+
+        <!-- Location Illustration -->
 
         <ImageView
             android:id="@+id/imageView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="50dp"
-            app:srcCompat="@drawable/images4" />
+            android:layout_height="240dp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/enable_loc"
+            app:srcCompat="@drawable/images4"/>
+
+        <!-- Main Text -->
 
         <TextView
             android:id="@+id/textView2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/font"
-            android:lineSpacingExtra="12sp"
-            android:layout_marginLeft="10dp"
-            android:layout_marginRight="10dp"
-            android:layout_marginTop="50dp"
+            android:layout_marginTop="28dp"
+            android:gravity="center"
             android:text="@string/enable_loc"
             android:textAlignment="center"
-            android:textSize="20sp" />
+            android:textColor="@color/font"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:lineSpacingExtra="8dp"/>
+
+        <!-- Enable Location Button -->
 
         <Button
             android:id="@+id/Continue"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="100dp"
-            android:insetTop="60dp"
+            android:layout_height="58dp"
+            android:layout_marginTop="36dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
             android:backgroundTint="@color/arnica4"
             android:fontFamily="sans-serif"
             android:gravity="center"
-            android:textColor="@color/black"
             android:text="@string/Enable"
             android:textAlignment="center"
-            android:textSize="20sp"
-            android:verticalScrollbarPosition="defaultPosition"
-            app:iconTint="#673AB7" />
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"/>
+
+        <!-- Demo Button: Preserved -->
 
         <Button
             android:id="@+id/demo"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="30dp"
-            android:layout_marginRight="20dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:visibility="invisible"
             android:backgroundTint="@color/arnica1"
             android:fontFamily="sans-serif"
             android:gravity="center"
-            android:textColor="@color/black"
-            android:visibility="invisible"
             android:text="@string/no_demo"
-            app:iconTint="#673AB7" />
+            android:textColor="@color/black"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"/>
+
     </LinearLayout>
-</RelativeLayout>
+
+</ScrollView>

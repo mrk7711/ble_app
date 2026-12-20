@@ -1,165 +1,344 @@
 package com.example.ble_application;
 
-import android.content.SharedPreferences;
+import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothGatt;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
-import android.content.Intent;
-import android.os.Bundle;
-import android.transition.Slide;
-import android.view.View;
-import android.widget.Button;
-import android.widget.CompoundButton;
-import android.widget.Switch;
-import android.widget.TextView;
+import androidx.fragment.app.FragmentManager;
 
-import androidx.appcompat.app.AppCompatDelegate;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentTransaction;
 public class Morepage extends AppCompat {
-    private TextView exitDemoMode, guidingTips, autoActivate, about, legalInfo, support;
-    private Switch switchGuidingTips, switchAutoActivate;
-    private Button home,status,myapp;
-    private SharedPreferences sharedPreferences;
-    private SharedPreferences.Editor editor;
+
+    private final BluetoothManager manager =
+            BluetoothManager.getInstance();
+
+    private BluetoothDevice device;
+
+    private AlertDialog confirmation;
+
+    private boolean leaving = false;
+
+    private final Runnable checkConnection = () -> {
+
+        if (!leaving && !manager.isReady()) {
+
+            Toast.makeText(
+                    this,
+                    local(
+                            "ارتباط سمعک قطع شد",
+                            "Hearing aid disconnected"
+                    ),
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            returnToPair();
+        }
+    };
+
+    private String local(String fa, String en) {
+
+        return "fa".equals(
+                getResources().getConfiguration()
+                        .locale.getLanguage()
+        ) ? fa : en;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                showExitDialog(); // نمایش دیالوگ تأیید خروج
-            }
-        });
+
         setContentView(R.layout.activity_morepage);
-        exitDemoMode = findViewById(R.id.exit_demo_mode);
-        guidingTips = findViewById(R.id.guiding_tips_label);
-        autoActivate = findViewById(R.id.auto_activate_label);
-        about = findViewById(R.id.about_label);
-        legalInfo = findViewById(R.id.legal_info_label);
-        support = findViewById(R.id.support_label);
-        switchGuidingTips = findViewById(R.id.switch_guiding_tips);
-        home=findViewById(R.id.homeButton);
-        status=findViewById(R.id.statusButton);
-        myapp=findViewById(R.id.myappButton);
-        sharedPreferences = getSharedPreferences("ThemePrefs", MODE_PRIVATE);
-        editor = sharedPreferences.edit();
-        boolean isDarkMode = sharedPreferences.getBoolean("isDarkMode", false);
-        if (isDarkMode) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+
+        BluetoothGatt gatt = manager.getBluetoothGatt();
+
+        if (gatt != null) {
+            device = gatt.getDevice();
         }
-        switchGuidingTips.setChecked(isDarkMode);
 
-        exitDemoMode.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // شروع اکتیویتی جدید برای "Exit Demo mode"
-                Intent intent = new Intent(Morepage.this, SecondActivity.class);
-                startActivity(intent);
-            }
-        });
+        // Disconnect Hearing Aid
 
-        guidingTips.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // شروع اکتیویتی جدید برای "Guiding tips"
-                //Intent intent = new Intent(Morepage.this, GuidingTipsActivity.class);
-               // startActivity(intent);
-            }
-        });
-        switchGuidingTips.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                    if(isChecked){
-                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-                        editor.putBoolean("isDarkMode", true);
-                        editor.apply();
+        TextView disconnect =
+                findViewById(R.id.disconnect_hearing_aid);
+
+        disconnect.setText(
+                local(
+                        "قطع اتصال سمعک",
+                        "Disconnect Hearing Aid"
+                )
+        );
+
+        disconnect.setOnClickListener(v -> confirm(false));
+
+        // Exit Application
+
+        findViewById(R.id.exit_application)
+                .setOnClickListener(v -> confirm(true));
+
+        // About Fragment
+
+        FragmentManager fm = getSupportFragmentManager();
+
+        fm.addOnBackStackChangedListener(
+                this::updateContent
+        );
+
+        updateContent();
+
+        findViewById(R.id.about_label)
+                .setOnClickListener(v -> {
+
+                    if (fm.isStateSaved() ||
+                            fm.getBackStackEntryCount() > 0) {
+                        return;
                     }
-                    else{
-                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-                        editor.putBoolean("isDarkMode", false);
-                        editor.apply();
+
+                    fm.beginTransaction()
+                            .replace(
+                                    R.id.fragment_container,
+                                    new AboutFragment()
+                            )
+                            .addToBackStack("about")
+                            .commit();
+                });
+
+        // Header
+
+        findViewById(R.id.label)
+                .setOnClickListener(v -> {
+
+                    if (fm.getBackStackEntryCount() > 0) {
+                        fm.popBackStack();
                     }
-            }
-        });
-        autoActivate.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showExitDialog();
-            }
-        });
+                });
 
-        about.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // شروع اکتیویتی جدید برای "About"
-                //Intent intent = new Intent(Morepage.this, AboutActivity.class);
-                //startActivity(intent);
-                loadFragment(new AboutFragment());
-            }
-        });
+        // Back Button
 
-        legalInfo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // شروع اکتیویتی جدید برای "Legal information"
-                //Intent intent = new Intent(Morepage.this, LegalInfoActivity.class);
-                //startActivity(intent);
-            }
-        });
+        getOnBackPressedDispatcher().addCallback(
+                this,
+                new OnBackPressedCallback(true) {
 
-        support.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // شروع اکتیویتی جدید برای "Support"
-                //Intent intent = new Intent(Morepage.this, SupportActivity.class);
-                //startActivity(intent);
-            }
-        });
-        home.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // شروع اکتیویتی جدید برای "home"
-                Intent intent = new Intent(Morepage.this, DemoSlideActivity.class);
-                startActivity(intent);
-            }
-        });
-        status.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // شروع اکتیویتی جدید برای "status"
-                Intent intent = new Intent(Morepage.this, Statuspage.class);
-                startActivity(intent);
-            }
-        });
-        myapp.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // شروع اکتیویتی جدید برای "myapp"
-                Intent intent = new Intent(Morepage.this, Myapppage.class);
-                startActivity(intent);
-            }
-        });
+                    @Override
+                    public void handleOnBackPressed() {
+
+                        if (fm.getBackStackEntryCount() > 0) {
+
+                            fm.popBackStack();
+
+                        } else {
+
+                            finish();
+                        }
+                    }
+                }
+        );
+
+        // Home Button
+
+        findViewById(R.id.homeButton)
+                .setOnClickListener(v ->
+                        navigate(SlideActivity.class)
+                );
+
+        // My App Button
+
+        findViewById(R.id.myappButton)
+                .setOnClickListener(v ->
+                        navigate(Myapppage.class)
+                );
     }
 
-    private void loadFragment(Fragment fragment) {
-        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-        transaction.replace(R.id.fragment_container, fragment);
-        transaction.addToBackStack(null);  // به پشته اضافه کردن برای بازگشت به Fragment قبلی
-        transaction.commit();
+    private void updateContent() {
+
+        boolean about = getSupportFragmentManager()
+                .getBackStackEntryCount() > 0;
+
+        findViewById(R.id.settings_scroll)
+                .setVisibility(
+                        about ? View.GONE : View.VISIBLE
+                );
+
+        findViewById(R.id.fragment_container)
+                .setVisibility(
+                        about ? View.VISIBLE : View.GONE
+                );
+
+        TextView header = findViewById(R.id.label);
+
+        header.setText(
+                about
+                        ? local(
+                        "بازگشت به تنظیمات",
+                        "Back to Settings"
+                )
+                        : getString(R.string.More)
+        );
+
+        header.setClickable(about);
+
+        header.setFocusable(about);
     }
 
-    private void showExitDialog() {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.Exitapp)
-                .setMessage(R.string.sure)
-                .setPositiveButton(R.string.yes, (dialog, which) -> {
-                    finishAffinity();
-                })
-                .setNegativeButton(R.string.no, (dialog, which) -> dialog.dismiss())
+    @Override
+    protected void onResume() {
+
+        super.onResume();
+
+        Gatt_Activity.controlsObserver = checkConnection;
+
+        checkConnection.run();
+    }
+
+    @Override
+    protected void onPause() {
+
+        if (Gatt_Activity.controlsObserver == checkConnection) {
+
+            Gatt_Activity.controlsObserver = null;
+        }
+
+        super.onPause();
+    }
+
+    private void navigate(Class<?> target) {
+
+        if (leaving) {
+            return;
+        }
+
+        if (!manager.isReady()) {
+
+            returnToPair();
+
+            return;
+        }
+
+        leaving = true;
+
+        Intent intent = new Intent(this, target);
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+        );
+
+        startActivity(intent);
+
+        finish();
+    }
+
+    private void confirm(boolean exitApp) {
+
+        if (leaving ||
+                (confirmation != null &&
+                        confirmation.isShowing())) {
+            return;
+        }
+
+        confirmation = new AlertDialog.Builder(this)
+
+                .setTitle(
+                        exitApp
+                                ? getString(R.string.Exitapp)
+                                : local(
+                                "قطع اتصال سمعک",
+                                "Disconnect Hearing Aid"
+                        )
+                )
+
+                .setMessage(
+                        exitApp
+                                ? getString(R.string.sure)
+                                : local(
+                                "اتصال سمعک قطع شود؟",
+                                "Disconnect from the hearing aid?"
+                        )
+                )
+
+                .setNegativeButton(
+                        R.string.no,
+                        null
+                )
+
+                .setPositiveButton(
+                        R.string.yes,
+                        (dialog, which) -> {
+
+                            if (leaving) {
+                                return;
+                            }
+
+                            manager.disconnect(this);
+
+                            if (exitApp) {
+
+                                leaving = true;
+
+                                finishAffinity();
+
+                            } else {
+
+                                returnToPair();
+                            }
+                        }
+                )
+
                 .show();
+    }
+
+    private void returnToPair() {
+
+        if (leaving || isFinishing()) {
+            return;
+        }
+
+        leaving = true;
+
+        if (confirmation != null) {
+            confirmation.dismiss();
+        }
+
+        Intent intent;
+
+        if (device != null) {
+
+            intent = new Intent(
+                    this,
+                    Gatt_Activity.class
+            );
+
+            intent.putExtra("BLE", device);
+
+        } else {
+
+            intent = new Intent(
+                    this,
+                    ConnectionPage.class
+            );
+        }
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+        );
+
+        startActivity(intent);
+
+        finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        if (confirmation != null) {
+            confirmation.dismiss();
+        }
+
+        super.onDestroy();
     }
 }

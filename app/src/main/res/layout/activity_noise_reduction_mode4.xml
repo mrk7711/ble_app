@@ -1,67 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="@color/background">
 
+    <!-- Title -->
     <TextView
         android:id="@+id/label"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="24dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         android:text="@string/noisesetting"
         android:textAlignment="center"
+        android:gravity="center"
         android:textColor="@color/font"
-        android:layout_marginBottom="30dp"
-        android:textSize="30sp"
-        android:layout_alignParentTop="true"
-        />
+        android:textSize="28sp"
+        android:textStyle="bold"/>
 
+    <!-- Current Level -->
     <TextView
         android:id="@+id/textView1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/arnica4"
         android:layout_below="@id/label"
+        android:layout_marginTop="14dp"
         android:gravity="center"
         android:text="Mild"
-        android:textSize="36dp" />
+        android:textColor="@color/arnica4"
+        android:textSize="34sp"
+        android:textStyle="bold"/>
 
-    <LinearLayout
+    <!-- Vertical Slider -->
+    <FrameLayout
+        android:id="@+id/sliderContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/textView1"
-        android:orientation="vertical">
+        android:layout_above="@id/reset"
+        android:padding="16dp">
 
-        <SeekBar
+        <com.example.ble_application.VerticalSeekBar
             android:id="@+id/seekBar"
-            style="@style/Widget.AppCompat.SeekBar.Discrete"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_width="64dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
             android:layoutDirection="ltr"
-            android:layout_weight="1"
             android:max="4"
             android:min="0"
-            android:thumb="@drawable/thumb_custom"
             android:progress="1"
-            android:progressTint="@color/arnica4"
-            android:rotation="270"
-            android:thumbTint="@color/arnica4" />
+            android:thumb="@drawable/thumb_custom"
+            android:thumbTint="@color/arnica4"
+            android:progressTint="@color/arnica4"/>
+    </FrameLayout>
 
-        <Button
-            android:id="@+id/reset"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/arnica8"
-            android:text="@string/reset"
-            android:textSize="20dp"
-            android:textColor="@color/font"
-            android:layout_alignParentBottom="true"/>
-        <!--android:drawableTop="@drawable/baseline_restart_alt_24"-->
-
-    </LinearLayout>
-
+    <!-- Reset Button -->
+    <Button
+        android:id="@+id/reset"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="@color/black"
+        android:text="@string/reset"
+        android:textSize="19sp"
+        android:textColor="@color/font"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"/>
 
 </RelativeLayout>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -7,244 +8,222 @@
     android:background="@color/background"
     tools:context=".SlideActivity">
 
-    <TextView
-        android:id="@+id/textView4"
+    <!-- Main Scrollable Content -->
+    <ScrollView
+        android:id="@+id/mainScrollView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="10dp"
-        android:text="Earanica Application"
-        android:textAlignment="center"
-        android:textColor="@color/font"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottomNavigationLayout"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="vertical">
 
-    <FrameLayout
-        android:id="@+id/frameLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:layout_below="@id/textView4"
-        >
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/viewPager"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="400dp"
-            android:layout_below="@id/textView4"
-            />
-        <TextView
-            android:id="@+id/show"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:background="@android:color/transparent"
-            android:text="Hi"
-            android:visibility="invisible"
-            android:textColor="@color/font"
-            android:textSize="140sp" />
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
 
-    </FrameLayout>
+            <!-- Header -->
+            <TextView
+                android:id="@+id/textView4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="10dp"
+                android:text="Earanica Application"
+                android:textAlignment="center"
+                android:textColor="@color/font"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
 
-    <LinearLayout
-        android:id="@+id/sliderLayout1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:layoutDirection="ltr"
-        android:orientation="horizontal"
-        android:layout_marginTop="20dp"
-        android:layout_below="@id/frameLayout">
+            <!-- Image Slider -->
+            <FrameLayout
+                android:id="@+id/frameLayout"
+                android:layout_width="match_parent"
+                android:layout_height="320dp"
+                android:layout_marginTop="10dp">
 
-        <ImageButton
-            android:id="@+id/mutepic1"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/baseline_volume_up_24"
-            android:backgroundTint="@color/background"/>
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/viewPager"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"/>
 
-        <SeekBar
-            android:id="@+id/slider1"
-            android:layout_width="300dp"
-            android:layout_height="wrap_content"
-            android:max="10"
-            android:layoutDirection="ltr"
-            android:min="0"
-            android:thumb="@drawable/thumb_custom"
-            android:progress="3"
-            android:progressTint="@color/arnica4"
-            android:thumbTint="@color/arnica4" />
+                <TextView
+                    android:id="@+id/show"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:background="@android:color/transparent"
+                    android:text="Hi"
+                    android:visibility="invisible"
+                    android:textColor="@color/font"
+                    android:textSize="140sp"/>
 
-        <ImageButton
-            android:id="@+id/mutepic2"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            </FrameLayout>
 
-            android:src="@drawable/twobar"
-            android:backgroundTint="@color/background"/>
-    </LinearLayout>
-    <LinearLayout
-        android:id="@+id/sliderLayout2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:layoutDirection="ltr"
-        android:orientation="horizontal"
-        android:layout_marginTop="20dp"
-        android:layout_below="@id/sliderLayout1">
+            <!-- Volume Slider -->
+            <LinearLayout
+                android:id="@+id/sliderLayout1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layoutDirection="ltr"
+                android:orientation="horizontal"
+                android:layout_marginTop="20dp"
+                android:paddingHorizontal="8dp">
 
-        <ImageButton
-            android:id="@+id/mutepic3"
-            android:layout_width="26dp"
-            android:layout_height="match_parent"
-            android:backgroundTint="@color/background"
-            android:src="@drawable/baseline_volume_up_24"
-            android:visibility="invisible" />
+                <ImageButton
+                    android:id="@+id/mutepic1"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/baseline_volume_up_24"
+                    android:backgroundTint="@color/background"/>
 
-        <SeekBar
-            android:id="@+id/slider2"
-            android:layout_width="300dp"
-            android:layout_height="wrap_content"
-            android:progress="3"
-            android:max="10"
-            android:thumbTint="@color/arnica4"
-            android:progressTint="@color/arnica4"
-            android:visibility="invisible"/>
+                <SeekBar
+                    android:id="@+id/slider1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="12dp"
+                    android:max="10"
+                    android:min="0"
+                    android:layoutDirection="ltr"
+                    android:thumb="@drawable/thumb_custom"
+                    android:progress="3"
+                    android:progressTint="@color/arnica4"
+                    android:thumbTint="@color/arnica4"/>
+                <ImageButton
+                    android:id="@+id/mutepic2"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/twobar"
+                    android:backgroundTint="@color/background"/>
 
-        <ImageButton
-            android:id="@+id/mutepic4"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/baseline_horizontal_rule_24"
-            android:backgroundTint="@color/background"
-            android:visibility="invisible"/>
-    </LinearLayout>
-    <LinearLayout
-        android:id="@+id/buttonLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:layoutDirection="ltr"
-        android:layout_marginBottom="50dp"
-        android:orientation="horizontal"
-        android:layout_marginTop="20dp"
+            </LinearLayout>
 
-        android:layout_below="@id/sliderLayout2"
-        >
+            <!-- Second Slider -->
+            <LinearLayout
+                android:id="@+id/sliderLayout2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layoutDirection="ltr"
+                android:orientation="horizontal"
+                android:layout_marginTop="20dp"
+                android:paddingHorizontal="8dp">
 
-        <Button
-            android:id="@+id/button1"
-            android:layout_width="0dp"
-            android:layout_height="70dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="20dp"
-            android:layout_marginStart="20dp"
-            android:backgroundTint="@color/arnica4"
-            android:text="@string/noisereduct"
+                <ImageButton
+                    android:id="@+id/mutepic3"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:backgroundTint="@color/background"
+                    android:src="@drawable/baseline_volume_up_24"
+                    android:visibility="invisible"/>
 
-            android:textColor="@color/black"
-            android:textSize="20sp" />
+                <SeekBar
+                    android:id="@+id/slider2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="12dp"
+                    android:progress="3"
+                    android:max="10"
+                    android:min="0"
+                    android:thumb="@drawable/thumb_custom"
+                    android:thumbTint="@color/arnica4"
+                    android:progressTint="@color/arnica4"
+                    android:visibility="invisible"/>
 
-        <Button
-            android:id="@+id/button2"
-            android:layout_width="0dp"
-            android:layout_height="70dp"
-            android:layout_weight="1"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:backgroundTint="@color/arnica4"
-            android:text="@string/sounden"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
+                <ImageButton
+                    android:id="@+id/mutepic4"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/baseline_horizontal_rule_24"
+                    android:backgroundTint="@color/background"
+                    android:visibility="invisible"/>
 
+            </LinearLayout>
 
-    </LinearLayout>
+            <!-- Action Buttons -->
+            <LinearLayout
+                android:id="@+id/buttonLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layoutDirection="ltr"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="16dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp">
+
+                <Button
+                    android:id="@+id/button1"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="8dp"
+                    android:backgroundTint="@color/arnica4"
+                    android:text="@string/noisereduct"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"/>
+
+                <Button
+                    android:id="@+id/button2"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="8dp"
+                    android:backgroundTint="@color/arnica4"
+                    android:text="@string/sounden"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Bottom Navigation -->
     <LinearLayout
         android:id="@+id/bottomNavigationLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/arnica8"
+        android:background="@color/black"
         android:layoutDirection="locale"
         android:gravity="center"
         android:orientation="horizontal"
         android:layout_alignParentBottom="true">
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
+        <Button
+            android:id="@+id/homeButton"
+            style="@style/BottomNavigationButton"
+            android:drawableTop="@drawable/baseline_home_24"
+            android:text="@string/home"
+            android:textColor="@color/arnica4"
+            android:drawableTint="@color/arnica4" />
 
-            <Button
-                android:id="@+id/homeButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/home"
-                android:textSize="10sp"
-                android:clickable="false"
-                android:focusable="false"
-                android:textColor="@color/arnica4"
-                android:drawableTint="@color/arnica4"
-                android:drawableTop="@drawable/baseline_home_24"
-                android:backgroundTint="@color/arnica8" />
-        </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
+        <Button
+            android:id="@+id/myappButton"
+            style="@style/BottomNavigationButton"
+            android:drawableTop="@drawable/baseline_contact_support_24"
+            android:drawableTint="@color/font"
+            android:text="@string/Myapp"
+            android:textColor="@color/white" />
 
-            <Button
-                android:id="@+id/statusButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:backgroundTint="@color/arnica8"
-                android:drawableTop="@drawable/baseline_hearing_24"
-                android:text="@string/status"
-                android:textColor="@color/font"
-                android:textSize="10sp" />
-        </LinearLayout>
+        <Button
+            android:id="@+id/moreButton"
+            style="@style/BottomNavigationButton"
+            android:drawableTop="@drawable/baseline_more_horiz_24"
+            android:drawableTint="@color/white"
+            android:text="@string/Settings"
+            android:textColor="@color/white" />
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <Button
-                android:id="@+id/myappButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/Myapp"
-                android:textSize="10sp"
-                android:textColor="@color/font"
-                android:drawableTop="@drawable/baseline_contact_support_24"
-                android:backgroundTint="@color/arnica8" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <Button
-                android:id="@+id/moreButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/More"
-                android:textSize="10sp"
-                android:textColor="@color/font"
-                android:drawableTop="@drawable/baseline_more_horiz_24"
-                android:backgroundTint="@color/arnica8" />
-        </LinearLayout>
     </LinearLayout>
 
+    <!-- Save Button -->
     <Button
         android:id="@+id/save"
         android:layout_width="wrap_content"
@@ -252,5 +231,6 @@
         android:layout_alignParentTop="true"
         android:layout_marginTop="10dp"
         android:backgroundTint="@color/arnica4"
-        android:text="@string/save" />
+        android:text="@string/save"/>
+
 </RelativeLayout>

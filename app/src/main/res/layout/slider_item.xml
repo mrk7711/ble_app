@@ -27,7 +27,7 @@
             android:background="@android:color/transparent"
             android:text="title"
             android:layoutDirection="ltr"
-            android:textColor="@color/arnica4"
+            android:textColor="@color/arnica8"
             android:textSize="24sp" />
     </FrameLayout>
 </RelativeLayout>

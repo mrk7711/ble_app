@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp">
+
+        <!-- Header -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/use"
+            android:textAlignment="center"
+            android:textColor="@color/arnica4"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:padding="6dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textAlignment="center"
+            android:textColor="@color/font"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:paddingBottom="4dp"/>
+
+        <!-- Slide Images -->
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="340dp"
+            android:layout_marginTop="4dp">
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/viewPager"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layoutDirection="ltr"/>
+
+            <TextView
+                android:id="@+id/show"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@android:color/transparent"
+                android:text="3"
+                android:textColor="@color/font"
+                android:textSize="80sp"
+                android:visibility="gone"/>
+
+        </FrameLayout>
+
+        <!-- Volume Card -->
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/volumeCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="@android:color/white">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layoutDirection="ltr"
+                android:padding="12dp">
+
+                <ImageButton
+                    android:id="@+id/mutepic1"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/baseline_volume_up_24"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="Volume"/>
+
+                <com.example.ble_application.HorizontalSeekBar
+                    android:id="@+id/slider1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="12dp"
+                    android:minHeight="40dp"
+                    android:max="10"
+                    android:progress="3"
+                    android:thumb="@drawable/thumb_custom"
+                    android:thumbTint="@color/arnica4"
+                    android:progressTint="@color/arnica4"
+                    android:progressBackgroundTint="@color/arnica8"/>
+
+                <ImageButton
+                    android:id="@+id/mutepic2"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/twobar"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="Show noise settings"/>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Noise Card -->
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/noiseCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:visibility="invisible"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="@android:color/white">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layoutDirection="ltr"
+                android:padding="12dp">
+
+                <ImageButton
+                    android:id="@+id/mutepic3"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/baseline_volume_up_24"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="Noise volume"/>
+
+                <com.example.ble_application.HorizontalSeekBar
+                    android:id="@+id/slider2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="12dp"
+                    android:minHeight="40dp"
+                    android:max="10"
+                    android:progress="3"
+                    android:thumb="@drawable/thumb_custom"
+                    android:thumbTint="@color/arnica4"
+                    android:progressTint="@color/arnica4"
+                    android:progressBackgroundTint="@color/arnica8"/>
+
+                <ImageButton
+                    android:id="@+id/mutepic4"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/baseline_horizontal_rule_24"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="Hide noise settings"/>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Action Buttons -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/button1"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="@color/arnica4"
+                android:text="@string/noisereduct"
+                android:textColor="@color/black"
+                android:textSize="16sp"/>
+
+            <Button
+                android:id="@+id/button2"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="@color/arnica4"
+                android:text="@string/sounden"
+                android:textColor="@color/black"
+                android:textSize="16sp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

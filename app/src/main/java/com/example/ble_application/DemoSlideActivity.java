@@ -1,227 +1,264 @@
+
 package com.example.ble_application;
-import android.Manifest;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Build;
+
+import android.content.res.ColorStateList;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
-import android.widget.ImageButton;
-import android.widget.SeekBar;
-import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.viewpager2.widget.ViewPager2;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
-public class DemoSlideActivity extends AppCompat {
+public class DemoSlideActivity extends AppCompatActivity {
 
-    private ViewPager2 viewPager;
-    private SliderAdapter sliderAdapter;
-    private Button b1,b2,b3,b4,b5;
-    private ImageButton i1,i2,i3,i4;
-    private SeekBar s1,s2;
-    private TextView t1;
-    private int x,y;
+    private Button homeButton;
+    private Button statusButton;
+    private Button myappButton;
+    private Button moreButton;
+
+    private FragmentManager fragmentManager;
+
+    private static final String HOME_TAG = "HOME";
+    private static final String STATUS_TAG = "STATUS";
+    private static final String MYAPP_TAG = "MYAPP";
+    private static final String MORE_TAG = "MORE";
+
+    // اصلاح مقدار اولیه
+    private String currentTag = "";
+
+    private static final String STATE_CURRENT_TAB = "CURRENT_TAB";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_demo_slide);
-        viewPager = findViewById(R.id.viewPager);
-        b1=findViewById(R.id.button1);
-        b2=findViewById(R.id.button2);
-        b3=findViewById(R.id.statusButton);
-        b4=findViewById(R.id.myappButton);
-        b5=findViewById(R.id.moreButton);
-        i1=findViewById(R.id.mutepic1);
-        i2=findViewById(R.id.mutepic2);
-        i3=findViewById(R.id.mutepic3);
-        i4=findViewById(R.id.mutepic4);
-        s1=findViewById(R.id.slider1);
-        s2=findViewById(R.id.slider2);
-        t1=findViewById(R.id.show);
-        // لیست صفحات
-        List<SliderItem> sliderItems = new ArrayList<>();
-        sliderItems.add(new SliderItem(R.drawable.p5, "Calm Situation"));
-        sliderItems.add(new SliderItem(R.drawable.p6, "Speech in Noise"));
-        sliderItems.add(new SliderItem(R.drawable.p7, "Music"));
-        sliderItems.add(new SliderItem(R.drawable.p8, "Comfort in Noise"));
 
-        // تنظیم آداپتر برای ViewPager
-        sliderAdapter = new SliderAdapter(sliderItems);
-        viewPager.setAdapter(sliderAdapter);
-        b1.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                startActivity(new Intent(DemoSlideActivity.this,DemoNoiseReduction.class));
-            }
-        });
-        b2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                startActivity(new Intent(DemoSlideActivity.this, DemoSoundEnhancer.class));
+        fragmentManager = getSupportFragmentManager();
 
+        initializeViews();
+        setupNavigation();
+        setupBackButton();
+
+        if (savedInstanceState == null) {
+
+            // ورود اولیه همیشه با Home
+            showFragment(HOME_TAG);
+
+        } else {
+
+            currentTag = savedInstanceState.getString(
+                    STATE_CURRENT_TAB,
+                    HOME_TAG
+            );
+
+            // بازیابی وضعیت تب انتخاب شده
+            updateNavigationUI(currentTag);
+        }
+    }
+
+    private void initializeViews() {
+
+        homeButton = findViewById(R.id.homeButton);
+        statusButton = findViewById(R.id.statusButton);
+        myappButton = findViewById(R.id.myappButton);
+        moreButton = findViewById(R.id.moreButton);
+    }
+
+    private void setupNavigation() {
+
+        homeButton.setOnClickListener(v ->
+                showFragment(HOME_TAG)
+        );
+
+        statusButton.setOnClickListener(v ->
+                showFragment(STATUS_TAG)
+        );
+
+        myappButton.setOnClickListener(v ->
+                showFragment(MYAPP_TAG)
+        );
+
+        moreButton.setOnClickListener(v ->
+                showFragment(MORE_TAG)
+        );
+    }
+
+    private void showFragment(String tag) {
+
+        if (tag.equals(currentTag)) {
+            return;
+        }
+
+        FragmentTransaction transaction =
+                fragmentManager.beginTransaction();
+
+        Fragment currentFragment =
+                fragmentManager.findFragmentByTag(currentTag);
+
+        Fragment targetFragment =
+                fragmentManager.findFragmentByTag(tag);
+
+        // ساخت Fragment در صورت نیاز
+        if (targetFragment == null) {
+
+            targetFragment = createFragment(tag);
+
+            if (targetFragment == null) {
+                return;
             }
-        });
-        i1.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                s1.setProgress(0);
-                t1.setVisibility(View.INVISIBLE);
-            }
-        });
-        i2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                s2.setVisibility(View.VISIBLE);
-                i3.setVisibility(View.VISIBLE);
-                i4.setVisibility(View.VISIBLE);
-                i2.setVisibility(View.INVISIBLE);
-                //i1.setImageResource(R.drawable.r);
-                i3.setImageResource(R.drawable.baseline_volume_up_24);
-                x=s1.getProgress();
-                s2.setProgress(x);
-            }
-        });
-        i4.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                s2.setVisibility(View.INVISIBLE);
-                i4.setVisibility(View.INVISIBLE);
-                i2.setVisibility(View.VISIBLE);
-                i3.setVisibility(View.INVISIBLE);
-                i1.setImageResource(R.drawable.baseline_volume_up_24);
-            }
-        });
-        s1.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                //currentValueTextView.setText(String.valueOf(progress));
-                viewPager.setAlpha(0.1f); // کاهش شفافیت برای مات کردن
-                t1.setVisibility(View.VISIBLE);
-                x = progress;
-                if(x==0)
-                {
-                    i1.setImageResource(R.drawable.baseline_volume_off_24);
+
+            transaction.add(
+                    R.id.fragmentContainer,
+                    targetFragment,
+                    tag
+            );
+        }
+
+        // مخفی کردن Fragment قبلی
+        if (currentFragment != null && currentFragment.isAdded()) {
+            transaction.hide(currentFragment);
+        }
+
+        // نمایش Fragment جدید
+        transaction.show(targetFragment);
+
+        transaction.commit();
+
+        currentTag = tag;
+
+        updateNavigationUI(tag);
+    }
+
+    private Fragment createFragment(String tag) {
+
+        switch (tag) {
+
+            case HOME_TAG:
+                return new HomeFragment();
+
+            case STATUS_TAG:
+                return new StatusFragment();
+
+            case MYAPP_TAG:
+                return new MyAppFragment();
+
+            case MORE_TAG:
+                return new MoreFragment();
+
+            default:
+                return null;
+        }
+    }
+
+    private void updateNavigationUI(String activeTag) {
+
+        resetNavigationUI();
+
+        Button activeButton = null;
+
+        switch (activeTag) {
+
+            case HOME_TAG:
+                activeButton = homeButton;
+                break;
+
+            case STATUS_TAG:
+                activeButton = statusButton;
+                break;
+
+            case MYAPP_TAG:
+                activeButton = myappButton;
+                break;
+
+            case MORE_TAG:
+                activeButton = moreButton;
+                break;
+        }
+
+        if (activeButton != null) {
+
+            int activeColor = getColor(R.color.arnica4);
+
+            activeButton.setTextColor(activeColor);
+
+            activeButton.setCompoundDrawableTintList(
+                    ColorStateList.valueOf(activeColor)
+            );
+        }
+    }
+
+    private void resetNavigationUI() {
+
+        Button[] buttons = {
+                homeButton,
+                statusButton,
+                myappButton,
+                moreButton
+        };
+
+        int normalColor = getColor(R.color.font);
+
+        for (Button button : buttons) {
+
+            button.setTextColor(normalColor);
+
+            button.setCompoundDrawableTintList(
+                    ColorStateList.valueOf(normalColor)
+            );
+        }
+    }
+
+    private void setupBackButton() {
+
+        getOnBackPressedDispatcher().addCallback(
+                this,
+                new OnBackPressedCallback(true) {
+
+                    @Override
+                    public void handleOnBackPressed() {
+
+                        if (!HOME_TAG.equals(currentTag)) {
+
+                            showFragment(HOME_TAG);
+
+                        } else {
+
+                            showExitDialog();
+                        }
+                    }
                 }
-                else
-                {
-                    i1.setImageResource(R.drawable.baseline_volume_up_24);
-                }
-                if(x==0)
-                    t1.setText("0");
-                if(x==1)
-                    t1.setText("1");
-                if (x==2)
-                    t1.setText("2");
-                if (x==3)
-                    t1.setText("3");
-                if (x==4)
-                    t1.setText("4");
-                if (x==5)
-                    t1.setText("5");
-                if (x==6)
-                    t1.setText("6");
-                if (x==7)
-                    t1.setText("7");
-                if (x==8)
-                    t1.setText("8");
-                if (x==9)
-                    t1.setText("9");
-                if (x==10) {
-                    t1.setText("10");
+        );
+    }
 
-                }
-            }
+    private void showExitDialog() {
 
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-                // کاری انجام نمی‌شود
-            }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.Exitapp)
+                .setMessage(R.string.sure)
 
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                // کاری انجام نمی‌شود
-                //showToast(String.valueOf(progressChangedValue));
-                viewPager.setAlpha(1.0f); // بازگشت به حالت عادی
-                t1.setVisibility(View.GONE); // مخفی کردن متن
-            }
-        });
-        s2.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                //currentValueTextView.setText(String.valueOf(progress));
-                viewPager.setAlpha(0.1f); // کاهش شفافیت برای مات کردن
-                t1.setVisibility(View.VISIBLE);
-                y = progress;
-                if(y==0)
-                {
-                    i3.setImageResource(R.drawable.baseline_volume_off_24);
-                }
-                else
-                {
-                    i3.setImageResource(R.drawable.baseline_volume_up_24);
-                }
-                if(y==0)
-                    t1.setText("0");
-                if(y==1)
-                    t1.setText("1");
-                if (y==2)
-                    t1.setText("2");
-                if (y==3)
-                    t1.setText("3");
-                if (y==4)
-                    t1.setText("4");
-                if (y==5)
-                    t1.setText("5");
-                if (y==6)
-                    t1.setText("6");
-                if (y==7)
-                    t1.setText("7");
-                if (y==8)
-                    t1.setText("8");
-                if (y==9)
-                    t1.setText("9");
-                if (y==10) {
-                    t1.setText("10");
+                .setPositiveButton(R.string.yes, (dialog, which) -> {
+                    finishAffinity();
+                })
 
-                }
-            }
+                .setNegativeButton(R.string.no, (dialog, which) -> {
+                    dialog.dismiss();
+                })
 
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-                // کاری انجام نمی‌شود
-            }
+                .show();
+    }
 
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                // کاری انجام نمی‌شود
-                //showToast(String.valueOf(progressChangedValue));
-                viewPager.setAlpha(1.0f); // بازگشت به حالت عادی
-                t1.setVisibility(View.GONE); // مخفی کردن متن
-            }
-        });
-        b3.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                startActivity(new Intent(DemoSlideActivity.this, Statuspage.class));
-            }
-        });
-        b4.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                startActivity(new Intent(DemoSlideActivity.this, Myapppage.class));
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
 
-            }
-        });
-        b5.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                startActivity(new Intent(DemoSlideActivity.this, Morepage.class));
-            }
-        });
+        outState.putString(
+                STATE_CURRENT_TAB,
+                currentTag
+        );
+
+        super.onSaveInstanceState(outState);
     }
 }

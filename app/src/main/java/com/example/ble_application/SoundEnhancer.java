@@ -61,6 +61,7 @@ public class SoundEnhancer extends AppCompat {
         ledCharacteristic = service.getCharacteristic(LED_CHARACTERISTIC_UUID);
         i2cCharacteristic = service.getCharacteristic(I2C_CHARACTERISTIC_UUID);
         backgroundView = findViewById(R.id.equalizerBackground);
+        backgroundView.setSeekBars(s1, s2, s3);
 //        SharedPreferences preferences1 = getSharedPreferences(PREFS_NAMEE, MODE_PRIVATE);
 //        int y1 = preferences1.getInt(KEY_SEEKBAR_VALUEE, 0);
 //        s1.setProgress(y1);

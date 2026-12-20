@@ -1,18 +1,23 @@
+
 package com.example.ble_application;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.util.AttributeSet;
 import android.view.View;
+import android.widget.SeekBar;
+
+import androidx.core.content.ContextCompat;
 
 public class EqualizerBackgroundView extends View {
-    private Paint paint;
-    private int bassValue = 0;
-    private int midValue = 0;
-    private int trebleValue = 0;
+
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    private SeekBar bassSeekBar;
+    private SeekBar midSeekBar;
+    private SeekBar trebleSeekBar;
 
     public EqualizerBackgroundView(Context context) {
         super(context);
@@ -25,44 +30,116 @@ public class EqualizerBackgroundView extends View {
     }
 
     private void init() {
-        paint = new Paint();
-        paint.setAntiAlias(true);
-        paint.setColor(getResources().getColor(R.color.arnica2, null)); // رنگ بنفش برای نوار
+        paint.setColor(ContextCompat.getColor(
+                getContext(), R.color.arnica2));
+
         paint.setStyle(Paint.Style.FILL);
     }
 
-    // متد برای دریافت مقادیر
+    // اتصال نمودار به سه اسلایدر واقعی
+    public void setSeekBars(
+            SeekBar bass,
+            SeekBar mid,
+            SeekBar treble) {
+
+        bassSeekBar = bass;
+        midSeekBar = mid;
+        trebleSeekBar = treble;
+
+        invalidate();
+    }
+
     public void setValues(int bass, int mid, int treble) {
-        this.bassValue = bass;
-        this.midValue = mid;
-        this.trebleValue = treble;
-        invalidate(); // بازکشی View
+        invalidate();
+    }
+
+    private float dp(float value) {
+        return value *
+                getResources().getDisplayMetrics().density;
+    }
+
+    private float[] getThumbPosition(SeekBar seekBar) {
+
+        if (seekBar == null || seekBar.getHeight() == 0) {
+            return null;
+        }
+
+        int[] backgroundLocation = new int[2];
+        int[] sliderLocation = new int[2];
+
+        getLocationInWindow(backgroundLocation);
+        seekBar.getLocationInWindow(sliderLocation);
+
+        float top = dp(12);
+        float bottom = seekBar.getHeight() - dp(12);
+
+        float range = seekBar.getMax() - seekBar.getMin();
+
+        float progressRatio = range == 0 ? 0 :
+                (seekBar.getProgress() - seekBar.getMin())
+                        / (float) range;
+
+        float thumbY = bottom -
+                progressRatio * (bottom - top);
+
+        float x = sliderLocation[0] +
+                seekBar.getWidth() / 2f -
+                backgroundLocation[0];
+
+        float y = sliderLocation[1] +
+                thumbY -
+                backgroundLocation[1];
+
+        return new float[]{x, y};
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
 
-        int width = getWidth();
-        int height = getHeight();
+        if (bassSeekBar == null ||
+                midSeekBar == null ||
+                trebleSeekBar == null) {
+            return;
+        }
 
-        // محاسبه نقاط مثلث با استفاده از مقادیر SeekBar
-        float bassX = width * 0.165f;
-        float bassY = height - ((bassValue / 10.0f )* height)-470;
-        float midX = width * 0.5f;
-        float midY = height - ((midValue / 10.0f) * height)-470;
-        float trebleX = width * 0.83f;
-        float trebleY = height - ((trebleValue / 10.0f) * height)-470;
+        float[] bass = getThumbPosition(bassSeekBar);
+        float[] mid = getThumbPosition(midSeekBar);
+        float[] treble = getThumbPosition(trebleSeekBar);
 
-        // رسم مستطیل قرمز رنگ بین نقاط
+        if (bass == null || mid == null || treble == null) {
+            return;
+        }
+
         Path path = new Path();
-        path.moveTo(bassX, bassY); // نقطه اول (Bass)
-        path.lineTo(midX, midY);   // نقطه دوم (Mid)
-        path.lineTo(trebleX, trebleY); // نقطه سوم (Treble)
-        path.lineTo(trebleX, height); // پایین ترین نقطه از نوار
-        path.lineTo(bassX, height); // پایین ترین نقطه از نوار
-        path.close(); // مثلث بسته می‌شود
-        // رسم نوار روی Canvas
+
+        path.moveTo(bass[0], bass[1]);
+        path.lineTo(mid[0], mid[1]);
+        path.lineTo(treble[0], treble[1]);
+
+        // پایین نمودار
+        float bassBottom = getThumbPositionBottom(bassSeekBar);
+        float trebleBottom = getThumbPositionBottom(trebleSeekBar);
+
+        path.lineTo(treble[0], trebleBottom);
+        path.lineTo(bass[0], bassBottom);
+
+        path.close();
+
         canvas.drawPath(path, paint);
+    }
+
+    private float getThumbPositionBottom(SeekBar seekBar) {
+
+        int[] backgroundLocation = new int[2];
+        int[] sliderLocation = new int[2];
+
+        getLocationInWindow(backgroundLocation);
+        seekBar.getLocationInWindow(sliderLocation);
+
+        return sliderLocation[1] +
+                seekBar.getHeight() -
+                dp(12) -
+                backgroundLocation[1];
     }
 }
